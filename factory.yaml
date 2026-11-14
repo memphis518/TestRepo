@@ -1,0 +1,11 @@
+# Manifest for the todo-lib fixture repo. Real repos declare their own commands here.
+base_branch: main
+sandbox:
+  allow_network: []
+commands:
+  unit: python -m pytest --cov=tasklist --cov-report=json:coverage.json --cov-fail-under=100 -q -p no:cacheprovider
+  lint: ruff check .
+reports:
+  unit_coverage: coverage.json
+thresholds:
+  unit_coverage: 100
