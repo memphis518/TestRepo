@@ -1,0 +1,14 @@
+# Manifest for the todo-lib fixture repo. Real repos declare their own commands here.
+base_branch: main
+sandbox:
+  # Why these hosts: the default sbx image has no pytest, pytest-cov or ruff (issue #156).
+  # `factory eval` allows them for the shipped fixtures only.
+  allow_network: [pypi.org, files.pythonhosted.org]
+  setup: python -m pip install --quiet pytest pytest-cov ruff
+commands:
+  unit: python -m pytest --cov=tasklist --cov-report=json:coverage.json --cov-fail-under=100 -q -p no:cacheprovider
+  lint: ruff check .
+reports:
+  unit_coverage: coverage.json
+thresholds:
+  unit_coverage: 100
