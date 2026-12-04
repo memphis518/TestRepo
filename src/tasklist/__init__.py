@@ -1,4 +1,4 @@
-"""A tiny task list, used as the factory's example library."""
+"""A small task list that keeps its tasks in memory."""
 
 from __future__ import annotations
 
