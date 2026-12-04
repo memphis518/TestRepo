@@ -11,6 +11,9 @@ class Task:
     done: bool = False
     priority: int = 2
 
+    def __str__(self) -> str:
+        return self.title
+
 
 class TaskList:
     def __init__(self) -> None:

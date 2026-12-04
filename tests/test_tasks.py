@@ -92,3 +92,8 @@ def test_remove_done_task():
     tasks.remove("a")
     with pytest.raises(KeyError):
         tasks.remove("a")
+
+
+def test_str_of_task_is_its_title():
+    tasks = TaskList()
+    assert str(tasks.add("write tests")) == "write tests"
