@@ -30,6 +30,13 @@ class TaskList:
                 return
         raise KeyError(title)
 
+    def remove(self, title: str) -> None:
+        for index, task in enumerate(self._tasks):
+            if task.title == title:
+                del self._tasks[index]
+                return
+        raise KeyError(title)
+
     def pending(self) -> list[Task]:
         # sorted() is stable, so equal priorities keep their insertion order.
         return sorted((t for t in self._tasks if not t.done), key=lambda t: t.priority)

@@ -62,3 +62,33 @@ def test_pending_ordering_ignores_done_tasks():
     tasks.add("normal", priority=2)
     tasks.complete("high")
     assert [t.title for t in tasks.pending()] == ["normal"]
+
+
+def test_remove_deletes_task():
+    tasks = TaskList()
+    tasks.add("a")
+    tasks.add("b")
+    tasks.remove("a")
+    assert [t.title for t in tasks.pending()] == ["b"]
+
+
+def test_remove_deletes_only_first_matching_title():
+    tasks = TaskList()
+    tasks.add("dup", priority=1)
+    tasks.add("dup", priority=3)
+    tasks.remove("dup")
+    assert [t.priority for t in tasks.pending()] == [3]
+
+
+def test_remove_unknown_raises():
+    with pytest.raises(KeyError):
+        TaskList().remove("missing")
+
+
+def test_remove_done_task():
+    tasks = TaskList()
+    tasks.add("a")
+    tasks.complete("a")
+    tasks.remove("a")
+    with pytest.raises(KeyError):
+        tasks.remove("a")
