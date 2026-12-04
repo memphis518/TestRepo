@@ -23,6 +23,9 @@ class TaskList:
         self._tasks.append(task)
         return task
 
+    def count(self) -> int:
+        return len(self.pending())
+
     def complete(self, title: str) -> None:
         for task in self._tasks:
             if task.title == title:
