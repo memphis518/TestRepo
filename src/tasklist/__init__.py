@@ -9,14 +9,17 @@ from dataclasses import dataclass
 class Task:
     title: str
     done: bool = False
+    priority: int = 2
 
 
 class TaskList:
     def __init__(self) -> None:
         self._tasks: list[Task] = []
 
-    def add(self, title: str) -> Task:
-        task = Task(title)
+    def add(self, title: str, priority: int = 2) -> Task:
+        if not 1 <= priority <= 3:
+            raise ValueError(f"priority must be between 1 and 3, got {priority}")
+        task = Task(title, priority=priority)
         self._tasks.append(task)
         return task
 
@@ -28,4 +31,5 @@ class TaskList:
         raise KeyError(title)
 
     def pending(self) -> list[Task]:
-        return [t for t in self._tasks if not t.done]
+        # sorted() is stable, so equal priorities keep their insertion order.
+        return sorted((t for t in self._tasks if not t.done), key=lambda t: t.priority)
