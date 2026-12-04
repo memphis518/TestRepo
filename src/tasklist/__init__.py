@@ -40,3 +40,6 @@ class TaskList:
     def pending(self) -> list[Task]:
         # sorted() is stable, so equal priorities keep their insertion order.
         return sorted((t for t in self._tasks if not t.done), key=lambda t: t.priority)
+
+    def clear(self) -> None:
+        self._tasks.clear()
