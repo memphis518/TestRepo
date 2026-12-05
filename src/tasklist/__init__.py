@@ -27,8 +27,9 @@ class TaskList:
         return task
 
     def complete(self, title: str) -> None:
+        wanted = title.casefold()
         for task in self._tasks:
-            if task.title == title:
+            if task.title.casefold() == wanted:
                 task.done = True
                 return
         raise KeyError(title)
