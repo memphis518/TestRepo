@@ -97,3 +97,27 @@ def test_remove_done_task():
 def test_str_of_task_is_its_title():
     tasks = TaskList()
     assert str(tasks.add("write tests")) == "write tests"
+
+
+def test_complete_ignores_case():
+    tasks = TaskList()
+    tasks.add("buy milk")
+    tasks.complete("Buy milk")
+    assert tasks.pending() == []
+
+
+def test_complete_ignores_case_in_both_directions():
+    tasks = TaskList()
+    tasks.add("BUY MILK")
+    tasks.add("Walk Dog")
+    tasks.complete("buy milk")
+    tasks.complete("WALK dog")
+    assert tasks.pending() == []
+
+
+def test_complete_unknown_with_different_case_raises():
+    tasks = TaskList()
+    tasks.add("buy milk")
+    with pytest.raises(KeyError):
+        tasks.complete("Buy Bread")
+    assert [t.title for t in tasks.pending()] == ["buy milk"]
