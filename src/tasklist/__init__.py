@@ -35,8 +35,9 @@ class TaskList:
         raise KeyError(title)
 
     def remove(self, title: str) -> None:
+        wanted = title.casefold()
         for index, task in enumerate(self._tasks):
-            if task.title == title:
+            if task.title.casefold() == wanted:
                 del self._tasks[index]
                 return
         raise KeyError(title)
